@@ -1,0 +1,137 @@
+---
+title: "What topic is most prevalent in the last 4 months and how is it presented compared to other topics?"
+subtitle: "Final Project Showcase · December 6, 2026"
+author: "Eleanor Dowhower · POLS 4130 · Fall 2026"
+format:
+  html:
+    page-layout: custom
+    embed-resources: true
+    toc: false
+    theme: flatly
+---
+
+<!-- Run W9-1–8 first, then replace every bracketed prompt below and Render.
+     Keep the existing layout. Both PNGs come from your R script. -->
+
+<style>
+body { margin: 0 auto; padding: 40px 48px; max-width: 1500px; box-sizing: border-box; background: #f7f3ea; color: #17233b; font-family: "Avenir Next", Arial, sans-serif; }
+#quarto-content { max-width: 100%; }
+#title-block-header { border-bottom: 6px solid #c92a3d; margin-bottom: 30px; }
+h1.title { font-size: 48px; font-weight: 700; line-height: 1.1; }
+.subtitle { font-size: 24px; }
+.poster { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 36px; font-size: 21px; line-height: 1.4; }
+.poster h2 { font-size: 28px; color: #c92a3d; margin-top: 0; }
+.poster h3 { font-size: 23px; color: #17233b; }
+.poster ul { padding-left: 22px; }
+.poster .cell { margin: 12px 0; }
+.small-source { margin-top: 26px; font-size: 17px; border-top: 1px solid #ddd9d0; padding-top: 16px; }
+@media(max-width: 900px) { .poster { display: block; } .poster > div { margin-bottom: 28px; } h1.title { font-size: 36px; } body { padding: 20px; } }
+</style>
+
+::: {.poster}
+::: {.column-one}
+## Question
+
+What topic is most prevalent in the last 4 months and how is it presented compared to other topics?
+
+### Data
+
+[Department of Homeland Security Publications, August-December 2026, Posts Accompanied by Substantial Visual Media, 50 rows, one for each document, each document is an excerpt from a single publication.]
+
+### Methods
+
+**Sentiment:** Using the Bing Liu Lexicon, I summed matched values within each publication and averaged the score by topic I assigned. Publications I thought fell under the topic of immigration operations had a mean coverage of 0.0809, publications under ICE Recruitment had a mean coverage of 0.0857, publications under air travel had a mean coverage of 0.0646,  publications under technology had a mean coverage of 0.106, and publications under national security had a mean coverage of 0.0259. 
+**Topics:** First I separated the words within each document into tokens. I also discarded numeric values within the text because they are not relevant in determining the topics within executive orders. I then lemmatized the words to ensure R detects one word regardless of inflections, thus preventing them from appearing multiple times in different forms. I then filtered out stop words within the SMART lexicon to discard words that do not indicate the substance of a document. I chose a K of 4 because in the past 4 months there were 4 distinct topics on the DHS website that had publications under them and I wanted to check that against the topic model. All of the documents retained words for modeling.
+:::
+
+::: {.column-two}
+## Sentiment finding
+
+Publications about immigration have an average sentiment score of -1.74, while publications about other topics had a mean score of 4.67.
+
+![](outputs/publication.sentiment.png){fig-alt="Mean document dictionary scores by comparison group."}
+
+DHS Publications' mean sentiment score sorted by whether or not they concern immigration.
+
+## Topic finding
+
+Due to the over saturation of immigration as a topic within the past 4 months, the topics here more accurately reflect subtopics within immigration. In the next plot I label the topics according to their top words.
+
+![](outputs/publication.words.png){fig-alt="Average estimated topic proportions across modeled documents."}
+Top words by topic.
+
+![](outputs/publication.topics.png){fig-alt="Average estimated topic proportions across modeled documents."}
+
+DHS Publications sorted into 4 topics by their share of each document. 
+:::
+
+::: {.column-three}
+## Full text about immigration
+
+**Sentiment:** "Sanctuary politicians have the blood of innocent Americans like Sheridan Gorman on their hands. Every death at the hands of an illegal alien is preventable, and we owe it to our angel families to stop these preventable tragedies from ever happening again. Sanctuary politicians must at the bare minimum cooperate with @ICEgov on honoring detainers so we can remove criminal illegal aliens from the United States and save American lives" (ID:T43)
+
+**Topics:** "70% of those who we've arrested under this administration have either been convicted of a crime or have pending criminal charges. We're talking everything from murder, aggravated assault, to sexual assault of a child. They arrested men from Iraq and Belize, convicted criminals who spent prison time for robbery and gun charges. Secretary of State Marco Rubio said the 17 criminals with ties to Venezuelan gang Tren de Aragua, and MS-13, included murderers and rapists. We're gonna keep arresting TdA members. We're gonna keep arresting MS-13 members. We're gonna keep arresting public safety threats in this nation."
+
+Topic: Immigrant Crime
+
+Keywords: Crime, illegal, criminal, arrested
+
+### Limits
+
+**Sentiment:** Trump is scored positively in the dictionary so it must be excluded since in the context of this corpus it is almost always used as a name (President Trump), not a verb. 
+
+**Topics:**  Topic modeling may be more effective with a wider range of data across different administrations. The abundance of coverage on immigration makes it difficult for R to recognize other topics within the corpus. In the future I would find a more efficient way to gather data. 
+
+### Answer to the question
+
+The sentiment analysis demonstrates that publications about immigration tend to use negative language more frequently than publications about other topics. Though I could not use topic modeling to identify all present topics, I was able to demonstrate the dominant presence of the topic of immigration and explore its sub-topics. 
+
+**Visual Analysis**
+**For publications about immigration:**
+*Face detection for DHS publication 46 (ID: T46)*
+0 faces detected 
+
+![](outputs_forphotos/facedetectiontech1_plot.png){fig-alt="face detection"}
+
+*Brightness*
+0.3774387 brightness
+
+![](outputs_forphotos/comparison1_plot.png){fig-alt="face detection"}
+*Face detection for DHS publication 36 (ID: T36)* 
+1 face detected 
+
+![](outputs_forphotos/facedetectionWsh1_plot.png){fig-alt="face detection"}
+*Brightness* 
+0.4377537
+
+![](outputs_forphotos/comparisonWsh1_plot.png){fig-alt="face detection"}
+
+**For publication about technology:**
+*Face detection for DHS publication 44 (ID: T44)*
+3 faces detected 
+
+![](outputs_forphotos/facedetectiontech2_plot.png){fig-alt="face detection"}
+
+*Brightness*
+0.4126349 brightness
+
+![](outputs_forphotos/comparison2_plot.png){fig-alt="face detection"}
+
+*Face detection for DHS publication 48 (ID: T48)*
+1 face detected
+
+![](outputs_forphotos/facedetectionaffairsLARGE1_plot.png){fig-alt="face detection"}
+
+*Brightness*
+0.3711768
+
+![](outputs_forphotos/comparisonAnn1_plot.png){fig-alt="face detection"}
+
+:::
+:::
+
+::: {.small-source}
+**Sources:** 
+**DICTIONARY:** Hu, M. and Liu, B. (2004) Mining and Summarizing Customer Reviews. Proceedings of the Tenth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, Seattle, 22-25 August 2004, 168-177.
+**CORPUS:** All DHS news | homeland security. (2026, December 7). U.S. Department of Homeland Security. https://www.dhs.gov/all-news-updates.
+:::
